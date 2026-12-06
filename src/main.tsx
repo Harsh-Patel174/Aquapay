@@ -3,6 +3,7 @@ import ReactDOM from 'react-dom/client';
 import App from './App';
 import { LayoutProvider } from './layout/context/layoutcontext';
 import { PrimeReactProvider } from 'primereact/api';
+import '../styles/tailwind.css';
 import 'primereact/resources/primereact.css';
 import 'primeflex/primeflex.css';
 import 'primeicons/primeicons.css';

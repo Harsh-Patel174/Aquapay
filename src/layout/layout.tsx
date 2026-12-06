@@ -41,6 +41,10 @@ const Layout = ({ children }: ChildContainerProps) => {
     }, [location]);
 
     useEffect(() => {
+        window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+    }, [location.pathname]);
+
+    useEffect(() => {
         document.documentElement.style.fontSize = layoutConfig.scale + 'px';
     }, [layoutConfig.scale]);
 

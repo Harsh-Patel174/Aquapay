@@ -1,49 +1,97 @@
+
 import React from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 
 const NotFoundPage = () => {
+    const navigate = useNavigate();
+
     return (
-        <div className="surface-ground flex align-items-center justify-content-center min-h-screen min-w-screen overflow-hidden">
-            <div className="flex flex-column align-items-center justify-content-center">
-                <div
+        <div
+            className="flex align-items-start justify-content-center min-h-screen w-full"
+            style={{
+                backgroundColor: '#F8FAFC',
+                padding: '40px 20px',
+                boxSizing: 'border-box'
+            }}
+        >
+            <div
+                className="flex flex-column align-items-center text-center w-full"
+                style={{
+                    maxWidth: '480px',
+                    marginTop: '0px'
+                }}
+            >
+                {/* 404 Number */}
+<h1
+    className="m-0 font-bold"
+    style={{
+        fontSize: '72px',
+        lineHeight: '1.1',
+        letterSpacing: '-3px',
+        color: '#1877F2'
+    }}
+>
+    404
+</h1>
+
+                {/* Heading */}
+                <h2
+                    className="m-0 font-semibold text-gray-900"
                     style={{
-                        borderRadius: '56px',
-                        padding: '0.3rem',
-                        background: 'linear-gradient(180deg, rgba(33, 150, 243, 0.4) 10%, rgba(33, 150, 243, 0) 30%)'
+                        fontSize: '25px',
+                        lineHeight: '1.4',
+                        letterSpacing: '-0.5px'
                     }}
                 >
-                    <div className="w-full surface-card py-8 px-5 sm:px-8 flex flex-column align-items-center" style={{ borderRadius: '53px' }}>
-                        <span className="text-blue-500 font-bold text-3xl">404</span>
-                        <h1 className="text-900 font-bold text-5xl mb-2">Not Found</h1>
-                        <div className="text-600 mb-5">Requested resource is not available</div>
-                        <Link to="/" className="w-full flex align-items-center py-5 border-300 border-bottom-1">
-                            <span className="flex justify-content-center align-items-center bg-cyan-400 border-round" style={{ height: '3.5rem', width: '3.5rem' }}>
-                                <i className="text-50 pi pi-fw pi-table text-2xl"></i>
-                            </span>
-                            <span className="ml-4 flex flex-column">
-                                <span className="text-900 lg:text-xl font-medium mb-1">Frequently Asked Questions</span>
-                                <span className="text-600 lg:text-lg">Ultricies mi quis hendrerit dolor.</span>
-                            </span>
-                        </Link>
-                        <Link to="/" className="w-full flex align-items-center py-5 border-300 border-bottom-1">
-                            <span className="flex justify-content-center align-items-center bg-orange-400 border-round" style={{ height: '3.5rem', width: '3.5rem' }}>
-                                <i className="pi pi-fw pi-question-circle text-50 text-2xl"></i>
-                            </span>
-                            <span className="ml-4 flex flex-column">
-                                <span className="text-900 lg:text-xl font-medium mb-1">Solution Center</span>
-                                <span className="text-600 lg:text-lg">Phasellus faucibus scelerisque eleifend.</span>
-                            </span>
-                        </Link>
-                        <Link to="/" className="w-full flex align-items-center mb-5 py-5 border-300 border-bottom-1">
-                            <span className="flex justify-content-center align-items-center bg-indigo-400 border-round" style={{ height: '3.5rem', width: '3.5rem' }}>
-                                <i className="pi pi-fw pi-unlock text-50 text-2xl"></i>
-                            </span>
-                            <span className="ml-4 flex flex-column">
-                                <span className="text-900 lg:text-xl font-medium mb-1">Permission Manager</span>
-                                <span className="text-600 lg:text-lg">Accumsan in nisl nisi scelerisque</span>
-                            </span>
-                        </Link>
-                    </div>
+                    Page Not Found
+                </h2>
+
+                {/* Description */}
+                <p
+                    className="text-sm text-gray-500 mt-2 mb-0"
+                    style={{
+                        maxWidth: '340px',
+                        lineHeight: '1.6'
+                    }}
+                >
+                    The page or transaction record you are looking for
+                    doesn't exist, has been moved, or is temporarily unavailable.
+                </p>
+
+                {/* Action Buttons */}
+                <div className="flex align-items-center justify-content-center flex-wrap gap-2 mt-4">
+
+                    {/* Return to Dashboard */}
+                    <Link
+                        to="/"
+                        className="flex align-items-center justify-content-center gap-2 border-round-lg no-underline font-semibold text-white transition-all transition-duration-200"
+                        style={{
+                            height: '40px',
+                            padding: '0 16px',
+                            backgroundColor: '#1877F2',
+                            fontSize: '12px',
+                            boxShadow: '0 2px 5px rgba(24,119,242,0.15)'
+                        }}
+                    >
+                        <i className="pi pi-th-large" />
+                        Return to Dashboard
+                    </Link>
+
+                    {/* Go Back */}
+                    <button
+                        type="button"
+                        onClick={() => navigate(-1)}
+                        className="flex align-items-center justify-content-center gap-2 border-1 border-gray-200 border-round-lg bg-white text-gray-700 cursor-pointer transition-all transition-duration-200"
+                        style={{
+                            height: '40px',
+                            padding: '0 16px',
+                            fontSize: '12px'
+                        }}
+                    >
+                        <i className="pi pi-arrow-left text-gray-400" />
+                        Go Back
+                    </button>
+
                 </div>
             </div>
         </div>
